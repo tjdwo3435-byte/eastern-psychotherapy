@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동양 심리치료와 자아초월 심리치료</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 디자인 원칙: 이미지 참고
+   - 배경: 매우 연한 그라디언트
+   - 카드: 순백 + 연한 보더
+   - 색상 포인트: 텍스트/아이콘에만 (배경은 항상 흰색/매우 연한 색)
+   - 타이포: 큰 제목 + 서브텍스트 1줄 + 카드 제목 + 설명 2~3줄
+   - 레이아웃: 여백을 충분히, 2분할 중심
+*/
+:root{
+  --g:#16a05e; --g-lt:#edfaf3; --g-md:#c8f0de;
+  --b:#2563c0; --b-lt:#eff6ff; --b-md:#bfd8f8;
+  --p:#7c3aed; --p-lt:#f5f0ff; --p-md:#d8c8f8;
+  --a:#c87000; --a-lt:#fff8eb; --a-md:#f8d890;
+  --r:#dc3030; --r-lt:#fff2f2; --r-md:#f8c0c0;
+  --dk:#18243a; --tx:#2d3a4a; --st:#6b7a8d; --lt:#95a5b8;
+  --wh:#ffffff; --bg:#f7f9fc; --ln:#e8ecf2;
+  --sf:'Noto Serif KR',serif; --ss:'Noto Sans KR',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#e8edf5;font-family:var(--ss)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;height:42px;background:rgba(24,36,58,.96);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.nb{display:flex;align-items:center;gap:7px}
+.nd{width:20px;height:20px;background:linear-gradient(135deg,var(--g),var(--b));border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.nt{font-size:11px;font-weight:600;color:rgba(255,255,255,.55)}
+.nv{display:flex;gap:1px}
+.nv a{font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;text-decoration:none;color:rgba(255,255,255,.3);transition:.15s}
+.nv a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 56px;display:flex;flex-direction:column;gap:16px}
+
+/* ── 슬라이드: 16:9 고정 ── */
+.slide{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,.12);scroll-margin-top:52px}
+
+/* 슬라이드 배경들 */
+.bg-white{background:var(--wh)}
+.bg-g{background:linear-gradient(135deg,#f0fdf7 0%,#f7fdfb 60%,#f0f7ff 100%)}
+.bg-p{background:linear-gradient(135deg,#f8f4ff 0%,#fafbff 60%,#f4f8ff 100%)}
+.bg-b{background:linear-gradient(135deg,#f0f6ff 0%,#f7fbff 60%,#f0fff8 100%)}
+.bg-a{background:linear-gradient(135deg,#fffbf0 0%,#fffdf7 60%,#fff8f0 100%)}
+.bg-r{background:linear-gradient(135deg,#fff5f5 0%,#fffbfb 60%,#fff0f5 100%)}
+.bg-dark{background:linear-gradient(135deg,#141e2e 0%,#1a2a40 60%,#111e2a 100%)}
+
+/* ── 내부 컨테이너 ── */
+.inn{flex:1;display:flex;flex-direction:column;padding:2.8% 4% 2.5%;overflow:hidden}
+
+/* ── 페이지 헤더 ── */
+.ph{display:flex;align-items:flex-start;gap:1.2%;margin-bottom:1.5%}
+.ph-icon{width:3.8%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5vw;flex-shrink:0}
+.ph-label{font-size:.62vw;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lt);margin-bottom:.25%}
+.ph-title{font-family:var(--sf);font-size:1.55vw;font-weight:700;color:var(--dk);line-height:1.2}
+.ph-sub{font-size:.72vw;color:var(--st);margin-top:.2%}
+
+/* ── 구분선 ── */
+.divider{height:1px;background:var(--ln);margin-bottom:1.5%;flex-shrink:0}
+
+/* ── 화이트 카드 ── */
+.wcard{background:var(--wh);border-radius:10px;border:1px solid var(--ln);padding:1.2% 1.5%;display:flex;flex-direction:column;gap:.55%;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+
+/* ── 카드 제목 행 ── */
+.ctop{display:flex;align-items:center;gap:.7%;margin-bottom:.3%}
+.cicon{width:1.4vw;height:1.4vw;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7vw;flex-shrink:0}
+.ctitle{font-size:.82vw;font-weight:700;color:var(--dk)}
+
+/* ── 설명 텍스트 ── */
+.cdesc{font-size:.72vw;color:var(--st);line-height:1.58}
+.cdesc strong{color:var(--dk);font-weight:700}
+
+/* ── 컬러 텍스트 강조 ── */
+.hl-g{color:var(--g);font-weight:700}
+.hl-b{color:var(--b);font-weight:700}
+.hl-p{color:var(--p);font-weight:700}
+.hl-a{color:var(--a);font-weight:700}
+.hl-r{color:var(--r);font-weight:700}
+
+/* ── 불릿 ── */
+.bl{display:flex;flex-direction:column;gap:.38%}
+.bi{display:flex;align-items:flex-start;gap:.6%;font-size:.7vw;color:var(--tx);line-height:1.52}
+.dot{width:.45vw;height:.45vw;border-radius:50%;flex-shrink:0;margin-top:.42vw}
+
+/* ── 그리드 ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2%}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1%}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.9%}
+.g54{display:grid;grid-template-columns:5fr 4fr;gap:1.2%}
+.g45{display:grid;grid-template-columns:4fr 5fr;gap:1.2%}
+
+/* ── 섹션 헤더 (좌우 분할 제목) ── */
+.sec-hd{display:flex;align-items:center;gap:.7%;margin-bottom:.8%}
+.sec-icon{width:1.5vw;height:1.5vw;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.75vw;flex-shrink:0}
+.sec-title{font-size:.9vw;font-weight:700;color:var(--dk)}
+
+/* ── 핵심 요약 박스 (하단) ── */
+.summary{border-radius:8px;padding:.7% 1.2%;display:flex;align-items:flex-start;gap:.8%;flex-shrink:0}
+.summary-icon{font-size:.9vw;flex-shrink:0;margin-top:.1%}
+.summary-title{font-size:.74vw;font-weight:700;margin-bottom:.2%}
+.summary-body{font-size:.68vw;line-height:1.55}
+.sum-g{background:var(--g-lt);border:1px solid var(--g-md)}
+.sum-g .summary-title{color:var(--g)}
+.sum-g .summary-body{color:var(--tx)}
+.sum-b{background:var(--b-lt);border:1px solid var(--b-md)}
+.sum-b .summary-title{color:var(--b)}
+.sum-b .summary-body{color:var(--tx)}
+.sum-p{background:var(--p-lt);border:1px solid var(--p-md)}
+.sum-p .summary-title{color:var(--p)}
+.sum-p .summary-body{color:var(--tx)}
+.sum-a{background:var(--a-lt);border:1px solid var(--a-md)}
+.sum-a .summary-title{color:var(--a)}
+.sum-a .summary-body{color:var(--tx)}
+
+/* ── 넘버 뱃지 ── */
+.nbadge{width:1.2vw;height:1.2vw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.57vw;font-weight:800;color:var(--wh);flex-shrink:0}
+
+/* ── 스텝 행 ── */
+.srow{display:flex;align-items:center;gap:.65%;padding:.4% .7%;border-radius:6px;background:var(--wh);border:1px solid var(--ln)}
+
+/* ── 피라미드 ── */
+.pyr{display:flex;flex-direction:column;gap:.32%;flex:1}
+.pr{border-radius:4px;display:flex;align-items:center;padding:.38% .85%;gap:.5%}
+
+/* ── 비교표 ── */
+.tbl{width:100%;border-collapse:collapse;font-size:.67vw}
+.tbl th{padding:.38% .8%;font-weight:700;font-size:.64vw}
+.tbl td{padding:.32% .8%;border-bottom:1px solid var(--ln);vertical-align:middle;line-height:1.45}
+
+/* ── 페이지 번호 ── */
+.pg{position:absolute;bottom:2%;right:3%;font-size:.65vw;font-weight:700;color:var(--lt)}
+.pg-dark{color:rgba(255,255,255,.3)}
+
+/* ── 목차 전용 ── */
+.tl{width:22%;background:var(--dk);display:flex;flex-direction:column;justify-content:center;padding:4.5% 5%;flex-shrink:0}
+.tr2{flex:1;padding:3% 3.8%;display:flex;flex-direction:column;justify-content:center;gap:.9%}
+.ti{display:flex;align-items:center;gap:1.5%;padding:1% 1.5%;border-radius:8px;border:1px solid transparent;text-decoration:none}
+.tin{font-family:var(--sf);font-size:1.35vw;font-weight:800;min-width:2.4%}
+.tinm{font-size:.82vw;font-weight:700}
+.tins{font-size:.62vw;opacity:.55;margin-top:.1%}
+.tig{background:var(--g-lt);border-color:var(--g-md);color:#0a3d20}.tig .tin{color:var(--g)}
+.tip{background:var(--p-lt);border-color:var(--p-md);color:#380870}.tip .tin{color:var(--p)}
+.tib{background:var(--b-lt);border-color:var(--b-md);color:#082060}.tib .tin{color:var(--b)}
+.tia{background:var(--a-lt);border-color:var(--a-md);color:#4a2000}.tia .tin{color:var(--a)}
+.tir{background:var(--r-lt);border-color:var(--r-md);color:#620808}.tir .tin{color:var(--r)}
+
+/* ── 표지 전용 ── */
+.cover-bg{background:linear-gradient(135deg,#0c1a2c 0%,#142238 50%,#0c1f18 100%)}
+.dot-g{background:linear-gradient(135deg,rgba(22,160,94,.2),transparent 70%);position:absolute;width:50%;height:100%;top:0;right:0;border-radius:0}
+.dot-b{background:radial-gradient(circle,rgba(37,99,192,.1),transparent 60%);position:absolute;width:40%;height:80%;bottom:-20%;left:10%;border-radius:50%}
+
+/* ══════════════════════════════════════════
+   인쇄(PDF) 전용 — 각 슬라이드를 16:9 가로 페이지에 꽉 채움
+   ══════════════════════════════════════════ */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav{display:none!important}
+  .wrap{max-width:none!important;width:1280px!important;margin:0!important;padding:0!important;gap:0!important}
+  .slide{width:1280px!important;height:720px!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  /* 인쇄 시 vw 기준을 1280px 페이지 폭에 고정 — 화면 폭에 의존하지 않도록 */
+  .ph-icon{font-size:19.2px}
+  .ph-title{font-size:19.84px}.ph-sub{font-size:9.22px}.ph-label{font-size:7.94px}
+  .cicon{width:17.9px;height:17.9px;font-size:8.96px}.ctitle{font-size:10.5px}
+  .cdesc{font-size:9.22px}
+  .bi{font-size:8.96px}.dot{width:5.76px;height:5.76px;margin-top:5.38px}
+  .sec-icon{width:19.2px;height:19.2px;font-size:9.6px}.sec-title{font-size:11.52px}
+  .summary-icon{font-size:11.52px}.summary-title{font-size:9.47px}.summary-body{font-size:8.7px}
+  .nbadge{width:15.36px;height:15.36px;font-size:7.3px}
+  .tbl{font-size:8.58px}.tbl th{font-size:8.19px}
+  .pg{font-size:8.32px}
+  .tin{font-size:17.28px}.tinm{font-size:10.5px}.tins{font-size:7.94px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nb"><div class="nd">🧘</div><span class="nt">동양 심리치료와 자아초월 심리치료</span></div>
+  <div class="nv">
+    <a href="#s1">표지</a><a href="#s3">개요</a><a href="#s5">유학</a>
+    <a href="#s6">도가</a><a href="#s7">힌두교</a><a href="#s8">불교</a>
+    <a href="#s9">마음챙김</a><a href="#s12">자아초월</a><a href="#s17">일본·한국</a>
+  </div>
+</nav>
+<div class="wrap">
+
+<!-- ══ 01 표지 ══ -->
+<div class="slide cover-bg" id="s1">
+  <div class="dot-g"></div><div class="dot-b"></div>
+  <div style="flex:1;display:flex;align-items:center;padding:0 5.5%;gap:4%;position:relative;z-index:2">
+    <div style="flex:1">
+      <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(22,160,94,.15);border:1px solid rgba(22,160,94,.3);color:#5de8a4;font-size:.62vw;letter-spacing:.12em;padding:.28% 1%;border-radius:20px;margin-bottom:1.8%;font-weight:700">상담 및 심리치료이론 팀 발표</div>
+      <div style="font-family:var(--sf);font-size:3.8vw;font-weight:700;color:#fff;line-height:1.2;margin-bottom:.8%">동양 심리치료와<br><span style="color:#4de8a4">자아초월 심리치료</span></div>
+      <div style="font-size:.78vw;color:rgba(255,255,255,.38);margin-bottom:2.2%">Eastern Psychotherapy &amp; Transpersonal Psychology</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5%">
+        <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-size:.6vw;padding:.25% .85%;border-radius:10px">유학 · 도가 · 힌두교 · 불교</span>
+        <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-size:.6vw;padding:.25% .85%;border-radius:10px">MBSR · DBT · MBCT · ACT</span>
+        <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-size:.6vw;padding:.25% .85%;border-radius:10px">Ken Wilber · AQAL</span>
+        <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-size:.6vw;padding:.25% .85%;border-radius:10px">일본 · 한국 심리치료</span>
+      </div>
+      <div style="font-size:.6vw;color:rgba(255,255,255,.22);margin-top:2%">현대 심리치료와 상담이론 (권석만, 2025)</div>
+    </div>
+    <div style="width:18%;display:flex;flex-direction:column;gap:.9%;align-items:center">
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8% 10%;text-align:center;font-size:4vw;width:100%">🌿</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9%;width:100%">
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:5%;text-align:center"><div style="font-size:1.8vw;font-weight:800;color:#4de8a4;font-family:var(--sf)">5</div><div style="font-size:.5vw;color:rgba(255,255,255,.28);margin-top:3%">파트</div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:5%;text-align:center"><div style="font-size:1.8vw;font-weight:800;color:#4de8a4;font-family:var(--sf)">19</div><div style="font-size:.5vw;color:rgba(255,255,255,.28);margin-top:3%">슬라이드</div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:5%;text-align:center"><div style="font-size:1.8vw;font-weight:800;color:#4de8a4;font-family:var(--sf)">4</div><div style="font-size:.5vw;color:rgba(255,255,255,.28);margin-top:3%">사상</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg pg-dark">01</div>
+</div>
+
+<!-- ══ 02 목차 ══ -->
+<div class="slide bg-white" id="s2" style="flex-direction:row">
+  <div class="tl">
+    <div style="font-size:.58vw;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:.7%;font-weight:600">Contents</div>
+    <div style="font-family:var(--sf);font-size:2.2vw;font-weight:700;color:#fff;margin-bottom:.7%">목차</div>
+    <div style="height:1px;background:rgba(255,255,255,.12);margin:1% 0"></div>
+    <div style="font-size:.65vw;color:rgba(255,255,255,.32);line-height:1.65">동양과 서양 심리치료를<br>통합적으로 탐구합니다.</div>
+  </div>
+  <div class="tr2">
+    <a class="ti tig" href="#s3"><div class="tin">01</div><div><div class="tinm">동양 심리치료의 개요</div><div class="tins">동서양 비교 · Walsh 8특성 · 동양사상 소개</div></div></a>
+    <a class="ti tig" href="#s5"><div class="tin">02</div><div><div class="tinm">동양의 심리치료적 사상</div><div class="tins">유학 · 도가 · 힌두교 · 불교</div></div></a>
+    <a class="ti tip" href="#s9"><div class="tin">03</div><div><div class="tinm">마음챙김에 근거한 심리치료</div><div class="tins">마음챙김 · MBSR · DBT · MBCT · ACT</div></div></a>
+    <a class="ti tib" href="#s12"><div class="tin">04</div><div><div class="tinm">자아초월 심리치료</div><div class="tins">Ken Wilber · AQAL · 의식 7단계 · ITP · ILP</div></div></a>
+    <a class="ti tia" href="#s17"><div class="tin">05</div><div><div class="tinm">일본의 심리치료</div><div class="tins">모리타치료 · 나이칸치료</div></div></a>
+    <a class="ti tir" href="#s18"><div class="tin">06</div><div><div class="tinm">한국의 심리치료</div><div class="tins">도 정신치료 · 온마음 · 본성실현 · 현실역동 · 동사섭</div></div></a>
+  </div>
+  <div class="pg">02</div>
+</div>
+
+<!-- ══ 03 동양 vs 서양 + 목표 ══ -->
+<div class="slide bg-g" id="s3">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--g-lt)">🌏</div>
+      <div>
+        <div class="ph-label" style="color:var(--g)">PART 01 · 동양 심리치료의 개요</div>
+        <div class="ph-title">동양인과 서양인의 심리적 특성 비교 — 동양 심리치료의 특징과 목표</div>
+        <div class="ph-sub">동양과 서양은 공통된 심성구조를 지니지만, 문화적 배경에 따라 치료 목표와 방향이 근본적으로 다르다</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1;margin-bottom:1.2%">
+      <!-- 서양 -->
+      <div>
+        <div class="sec-hd">
+          <div class="sec-icon" style="background:var(--b-lt)">🌍</div>
+          <div class="sec-title" style="color:var(--b)">서양인 · 서양 심리치료</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7%">
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">👤</div><div class="ctitle">개인주의</div></div><div class="cdesc">개인의 자유와 독립성을 중시하는 성향. <strong>치료자 중심</strong>으로 비용을 지불하고 전문적 도움을 받는 구조.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">🎯</div><div class="ctitle">목표 — 증상 완화 · 사회 적응</div></div><div class="cdesc">인습적 수준의 발달 강조. 정신분석·인지행동·인간중심치료 등 언어적 상담 중심.</div></div>
+        </div>
+      </div>
+      <!-- 동양 -->
+      <div>
+        <div class="sec-hd">
+          <div class="sec-icon" style="background:var(--g-lt)">🌏</div>
+          <div class="sec-title" style="color:var(--g)">동양인 · 동양 심리치료</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7%">
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">🤝</div><div class="ctitle">집단주의</div></div><div class="cdesc">인간관계와 조화를 중시하는 성향. <strong>자기수련 중심</strong> — 개인 스스로의 노력과 훈련 강조.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">✨</div><div class="ctitle">목표 — 자아초월 · 성장 · 깨달음</div></div><div class="cdesc"><span class="hl-g">초개인적·후인습적 수준</span>의 발달 추구. Walsh: 자기치료와 자기수련을 중시하며 <span class="hl-g">자아초월(Self-Transcendence)</span>을 목표로 삼는다.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- 하단 요약 -->
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:1%">
+      <div class="summary sum-g">
+        <div class="summary-icon">✅</div>
+        <div><div class="summary-title">동양 심리치료의 5가지 목표</div><div class="summary-body">심리적 고통 해결 · 자기수련·성찰 · 인간관계 조화 · 자아실현·초월 · 삶의 의미와 내적 성장</div></div>
+      </div>
+      <div class="summary sum-b">
+        <div class="summary-icon">📚</div>
+        <div><div class="summary-title">동양 사상 기반</div><div class="summary-body">중국 문화 — 유학 · 도교<br>인도 문화 — 불교 · 힌두교</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">03</div>
+</div>
+
+<!-- ══ 04 Walsh 8특성 + 비교표 ══ -->
+<div class="slide bg-g" id="s4">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--g-lt)">📊</div>
+      <div>
+        <div class="ph-label" style="color:var(--g)">PART 01 · 동양 심리치료의 특성</div>
+        <div class="ph-title">Walsh의 8가지 특징 — 서양 vs 동양 심리치료 비교</div>
+        <div class="ph-sub">Walsh(1999)는 동양에도 체계적인 심리치료 방법이 존재한다고 보았으며, 명상과 요가를 대표적 수행으로 제시했다</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g45" style="flex:1">
+      <!-- 8특성 -->
+      <div>
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--g-lt)">📝</div><div class="sec-title">Walsh의 8가지 특징</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6%">
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--g)">①</div><div class="ctitle" style="font-size:.72vw">역기능적 마음상태</div></div><div class="cdesc">일상적 마음상태는 현저히 <span class="hl-g">역기능적</span>이고 통제 부족</div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--g)">②</div><div class="ctitle" style="font-size:.72vw">자기가면 (self-masking)</div></div><div class="cdesc">보편적 공유 + 자기가면으로 <span class="hl-g">인식 불가</span></div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:#2aa860">③</div><div class="ctitle" style="font-size:.72vw">역기능이 고통의 원인</div></div><div class="cdesc">심리적 고통은 <span class="hl-g">정신적 역기능</span>에 기인한다</div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--a)">④</div><div class="ctitle" style="font-size:.72vw">초인습적 능력 개발</div></div><div class="cdesc">마음 수련으로 집중력·자비심·통찰·환희 등 <span class="hl-a">정상 이상 능력</span></div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--a)">⑤</div><div class="ctitle" style="font-size:.72vw">행복 향상의 최선</div></div><div class="cdesc">마음 수련은 자신과 타인의 <span class="hl-a">행복 향상</span>을 위한 최선의 방법</div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--r)">⑥</div><div class="ctitle" style="font-size:.72vw">자기정체감의 오류</div></div><div class="cdesc">잘못된 <span class="hl-r">자기정체감</span>으로 인한 고통을 수련으로 인식 가능</div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--r)">⑦</div><div class="ctitle" style="font-size:.72vw">명상·요가의 효과</div></div><div class="cdesc"><span class="hl-r">명상(瞑想)과 요가(Yoga)</span>는 마음 수련의 효과적 기법</div></div>
+          <div class="wcard" style="padding:.7% 1%"><div class="ctop"><div class="nbadge" style="background:var(--b)">⑧</div><div class="ctitle" style="font-size:.72vw">검증 가능성</div></div><div class="cdesc">맹목적 신앙 없이 <span class="hl-b">검증 가능</span>한 것이다</div></div>
+        </div>
+      </div>
+      <!-- 비교표 -->
+      <div style="display:flex;flex-direction:column;gap:.8%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">⚖️</div><div class="sec-title">서양 vs 동양 심리치료</div></div>
+        <div class="wcard" style="flex:1;padding:.8% 1.1%">
+          <table class="tbl" style="width:100%">
+            <thead>
+              <tr style="background:var(--bg)">
+                <th style="text-align:left;color:var(--st);border-radius:4px 0 0 4px">항목</th>
+                <th style="text-align:center;color:var(--b)">서양</th>
+                <th style="text-align:center;color:var(--g)">동양</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="color:var(--st);font-size:.68vw">치료 목표</td><td style="text-align:center;font-size:.67vw;color:var(--tx)">증상 완화·사회 적응</td><td style="text-align:center;font-size:.67vw" class="hl-g">성장·자아초월</td></tr>
+              <tr><td style="color:var(--st);font-size:.68vw">발달 수준</td><td style="text-align:center;font-size:.67vw;color:var(--tx)">인습적 수준</td><td style="text-align:center;font-size:.67vw" class="hl-g">초개인적·후인습적</td></tr>
+              <tr><td style="color:var(--st);font-size:.68vw">치료 방식</td><td style="text-align:center;font-size:.67vw;color:var(--tx)">치료자 중심</td><td style="text-align:center;font-size:.67vw" class="hl-g">자기수련 중심</td></tr>
+              <tr><td style="color:var(--st);font-size:.68vw">주요 수단</td><td style="text-align:center;font-size:.67vw;color:var(--tx)">언어적 상담</td><td style="text-align:center;font-size:.67vw" class="hl-g">명상·요가 수행</td></tr>
+              <tr><td style="color:var(--st);font-size:.68vw">인간관</td><td style="text-align:center;font-size:.67vw;color:var(--tx)">역기능 치료</td><td style="text-align:center;font-size:.67vw" class="hl-g">잠재력 확장</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="summary sum-a">
+          <div class="summary-icon">💡</div>
+          <div><div class="summary-title">Walsh의 핵심 주장</div><div class="summary-body">전개인적·전인습적 수준은 성인에게 <strong>병리적·퇴행적 상태</strong>. 인간은 더 높은 의식·성장 수준으로 나아가야 한다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">04</div>
+</div>
+
+<!-- ══ 05 유학 ══ -->
+<div class="slide bg-g" id="s5">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--g-lt);font-family:var(--sf);font-weight:700;color:var(--g);font-size:1.4vw">儒</div>
+      <div>
+        <div class="ph-label" style="color:var(--g)">PART 02 · 유학 (Confucianism)</div>
+        <div class="ph-title">유학의 특징 · 공자의 핵심 사상 · 주요 덕목 · 이상적인 삶</div>
+        <div class="ph-sub">공자가 제창한 철학·윤리학·정치학 체계 — 인간관계와 공동체 질서를 중시하며 현실 도덕 실천을 강조</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <!-- 왼쪽 -->
+      <div style="display:flex;flex-direction:column;gap:.8%">
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--g-lt);font-family:var(--sf);font-weight:700;color:var(--g);font-size:.9vw">仁</div><div class="ctitle">핵심 사상 — 인(仁)과 오상(五常)</div></div>
+          <div style="background:var(--g-lt);border-radius:6px;padding:.7% 1%;margin:.4% 0">
+            <div style="font-size:.72vw;font-weight:700;color:var(--g)">인(仁) — 사람을 사랑하는 마음 · 공자의 최고 덕목</div>
+            <div class="cdesc" style="margin-top:.2%">효제(孝悌): 부모에게 효도하고 형제 간 우애를 실천 → 수신·제가·치국·평천하 실현</div>
+          </div>
+          <div style="font-size:.68vw;font-weight:700;color:var(--st);margin:.3% 0">오상(五常) — 다섯 가지 기본 덕목</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.5%">
+            <div class="wcard" style="text-align:center;padding:.55%"><div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--g)">仁</div><div style="font-size:.6vw;color:var(--st)">사랑</div></div>
+            <div class="wcard" style="text-align:center;padding:.55%"><div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--g)">義</div><div style="font-size:.6vw;color:var(--st)">의로움</div></div>
+            <div class="wcard" style="text-align:center;padding:.55%"><div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--g)">禮</div><div style="font-size:.6vw;color:var(--st)">예절</div></div>
+            <div class="wcard" style="text-align:center;padding:.55%"><div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--g)">智</div><div style="font-size:.6vw;color:var(--st)">지혜</div></div>
+            <div class="wcard" style="text-align:center;padding:.55%"><div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--g)">信</div><div style="font-size:.6vw;color:var(--st)">신의</div></div>
+          </div>
+        </div>
+        <!-- 팔조목·주자학 서브 -->
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--g-lt)">📖</div><div class="ctitle" style="color:var(--st)">팔조목 · 주자학 <span style="font-weight:400;font-size:.65vw">— 서브 소개</span></div></div>
+          <div class="cdesc">팔조목: 격물→치지→성의→정심→<span class="hl-g">수신★</span>→제가→치국→평천하 (내면에서 세계로 확장). 주자학: <span class="hl-g">거경(居敬)</span> 내적 수양 + <span class="hl-g">궁리(窮理)</span> 외적 탐구.</div>
+        </div>
+        <!-- 이상적 삶 -->
+        <div class="summary sum-g">
+          <div class="summary-icon">✨</div>
+          <div><div class="summary-title">유학의 이상적인 삶</div><div class="summary-body">인간 사회의 조화와 평화 실현 · 개인보다 공동체 중시 · 중용(中庸)과 절제 · <strong>현실 세계의 도덕 실천</strong> (초월보다 현실)</div></div>
+        </div>
+      </div>
+      <!-- 오른쪽: 팔조목 피라미드 -->
+      <div class="wcard" style="display:flex;flex-direction:column;gap:.4%">
+        <div class="ctop"><div class="cicon" style="background:var(--g-lt)">📐</div><div class="ctitle">팔조목(八條目) — 내면에서 세계로</div></div>
+        <div style="font-size:.65vw;color:var(--st);margin-bottom:.5%">수기지인(修己治人) — 자신을 수양하고 타인을 편안하게 해야 한다</div>
+        <div class="pyr">
+          <div class="pr" style="background:#d8f5ea;width:100%"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#0a3d20;flex:1">格物 격물</span><span style="font-size:.62vw;color:#0a3d20">사물의 이치를 탐구함</span></div>
+          <div class="pr" style="background:#c2eed8;width:93%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#0a3d20;flex:1">致知 치지</span><span style="font-size:.62vw;color:#0a3d20">지식을 확장함</span></div>
+          <div class="pr" style="background:#a8e4c2;width:86%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#0a3d20;flex:1">誠意 성의</span><span style="font-size:.62vw;color:#0a3d20">뜻을 성실하게 함</span></div>
+          <div class="pr" style="background:#8cd4a8;width:79%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#0a3d20;flex:1">正心 정심</span><span style="font-size:.62vw;color:#0a3d20">마음을 바르게 함</span></div>
+          <div class="pr" style="background:var(--g);width:72%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#fff;flex:1">修身 수신 ★ 핵심</span><span style="font-size:.62vw;color:#fff">몸과 마음을 수양함</span></div>
+          <div class="pr" style="background:#138050;width:65%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#fff;flex:1">齊家 제가</span><span style="font-size:.62vw;color:#fff">가정을 바로 세움</span></div>
+          <div class="pr" style="background:#0a6838;width:58%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#fff;flex:1">治國 치국</span><span style="font-size:.62vw;color:#fff">나라를 다스림</span></div>
+          <div class="pr" style="background:#064828;width:51%;margin:0 auto"><span style="font-family:var(--sf);font-size:.72vw;font-weight:700;color:#fff;flex:1">平天下 평천하</span><span style="font-size:.62vw;color:#fff">세상을 평화롭게</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">05</div>
+</div>
+
+<!-- ══ 06 도가 ══ -->
+<div class="slide bg-a" id="s6">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--a-lt);font-family:var(--sf);font-weight:700;color:var(--a);font-size:1.4vw">道</div>
+      <div>
+        <div class="ph-label" style="color:var(--a)">PART 02 · 도가 (Taoism)</div>
+        <div class="ph-title">도가의 기본 사상 · 도(道)와 덕(德) · 수성반덕 · 이상적인 삶 · 대표 수행법</div>
+        <div class="ph-sub">노자와 장자의 사상 — 무위자연(無爲自然)을 통해 도(道)와 하나가 되는 초월적 삶을 추구</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <div style="display:flex;flex-direction:column;gap:.8%">
+        <!-- 기본사상 -->
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--a-lt)">☯️</div><div class="ctitle">도가의 기본 사상</div></div>
+          <div class="cdesc">노자와 장자의 사상. <span class="hl-a">무위자연(無爲自然)</span> — 인위적인 노력 없이 자연의 흐름에 따르는 삶. 노자는 자연(自然)의 태도를 가장 중요한 덕목으로 보았다.</div>
+        </div>
+        <!-- 도와 덕 -->
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--a-lt)">⚖️</div><div class="ctitle">도(道)와 덕(德) · 수성반덕(修性返德)</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7%;margin:.4% 0">
+            <div style="background:var(--a-lt);border-radius:6px;padding:.7% .9%">
+              <div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--a)">도(道)</div>
+              <div class="cdesc" style="margin-top:.2%">천지만물의 공통된 <strong>근원적 본성</strong>. 편향된 집착은 도로부터 멀어지게 함.</div>
+            </div>
+            <div style="background:var(--a-lt);border-radius:6px;padding:.7% .9%">
+              <div style="font-family:var(--sf);font-size:1.1vw;font-weight:700;color:var(--a)">덕(德)</div>
+              <div class="cdesc" style="margin-top:.2%">도가 각 존재에 드러난 <strong>개별적 본성</strong>. 오염된 심성을 닦아 덕 회복 → 도에 이름 <span class="hl-a">(수성반덕)</span>.</div>
+            </div>
+          </div>
+          <div class="cdesc">인간은 편향된 지식과 가치판단에 집착하면 도(道)로부터 멀어지고 갈등과 다툼을 일으킨다.</div>
+        </div>
+        <!-- 수행법 -->
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--a-lt)">🧘</div><div class="ctitle">대표적인 수행 방법</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7%">
+            <div><div style="font-size:.7vw;font-weight:700;color:var(--a);margin-bottom:.2%">심재(心齋)</div><div class="cdesc">마음을 비우고 집착 버리기. 물아일체(物我一體)의 경지 추구.</div></div>
+            <div><div style="font-size:.7vw;font-weight:700;color:var(--a);margin-bottom:.2%">좌망(坐忘)</div><div class="cdesc">조용히 앉아 자신을 구성하는 모든 것을 잊는 수행. 자아와 세계의 구분 초월.</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.8%">
+        <!-- 이상적 삶 -->
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--a-lt)">🌊</div><div class="ctitle">도가의 이상적인 삶</div></div>
+          <div style="background:var(--a-lt);border-radius:6px;padding:.65% .95%;margin:.4% 0">
+            <div style="font-size:.72vw;font-weight:700;color:var(--a)">도와 덕을 회복하여 무위자연(無爲自然)의 삶을 사는 것</div>
+          </div>
+          <div class="bl">
+            <div class="bi"><div class="dot" style="background:var(--a)"></div><span>인위적 욕심과 세속적 가치관을 초월하고 자연의 흐름에 맡겨 살아감</span></div>
+            <div class="bi"><div class="dot" style="background:var(--a)"></div><span><span class="hl-a">상선약수(上善若水)</span> — 최고의 선은 물과 같다. 물처럼 자연스럽고 유연하게 살아가는 삶을 이상으로 삼음</span></div>
+            <div class="bi"><div class="dot" style="background:var(--a)"></div><span>다투지 않는 조화와 낮은 곳을 향하는 <strong>겸손</strong>의 자세를 강조</span></div>
+          </div>
+        </div>
+        <div class="summary sum-a">
+          <div class="summary-icon">💡</div>
+          <div><div class="summary-title">심리치료적 의의</div><div class="summary-body">현대인의 심리적 고통 상당 부분은 인위적 욕망·집착에서 비롯된다. 도가의 무위자연 사상은 <strong>내려놓음(letting go)과 수용(acceptance)</strong>의 치료적 가치를 지닌다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">06</div>
+</div>
+
+<!-- ══ 07 힌두교 ══ -->
+<div class="slide bg-r" id="s7">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--r-lt);font-family:var(--sf);font-weight:700;color:var(--r);font-size:1.4vw">梵</div>
+      <div>
+        <div class="ph-label" style="color:var(--r)">PART 02 · 힌두교 (Hinduism)</div>
+        <div class="ph-title">기본 사상 · 범아일여 · 요가 · 4단계 생활기 · 윤리와 덕목 · 이상적인 삶</div>
+        <div class="ph-sub">윤회(輪廻)와 업(Karma) 사상을 기반으로 브라만과 아트만의 합일인 범아일여(梵我一如)를 통해 해탈을 추구</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--r-lt)">🕉️</div><div class="ctitle">기본 사상</div></div>
+          <div class="cdesc"><span class="hl-r">윤회(輪廻)</span>: 생명이 죽은 뒤에도 다시 태어남. <span class="hl-r">업(業, Karma)</span>: 현재의 삶이 과거 행위에 의해 결정됨. 궁극 목표: <span class="hl-r">해탈(解脫, Mokṣa)</span> — 윤회의 사슬에서 벗어남.</div>
+        </div>
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--r-lt)">🌟</div><div class="ctitle">범아일여(梵我一如)</div></div>
+          <div style="background:var(--r-lt);border-radius:6px;padding:.6% .9%;margin:.3% 0;display:flex;align-items:center;gap:1%">
+            <span style="font-size:.7vw;font-weight:700;color:var(--r)">브라만(Brahman)</span><span style="font-size:.78vw;color:var(--r)">+</span>
+            <span style="font-size:.7vw;font-weight:700;color:var(--r)">아트만(Ātman)</span><span style="font-size:.78vw;color:var(--r)">→</span>
+            <span style="font-size:.7vw;font-weight:700;color:var(--r)">합일 · 해탈</span>
+          </div>
+          <div class="cdesc">초월성과 영성을 핵심 가치로 여기며, 심신수련을 통해 최고신과 하나임을 깨닫고 해탈에 이를 수 있다.</div>
+        </div>
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--r-lt)">🧘</div><div class="ctitle">요가 수행 5유형</div></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.5%">
+            <div style="background:var(--r-lt);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.67vw;font-weight:700;color:var(--r)">박티</div><div style="font-size:.6vw;color:var(--st)">신에 대한 헌신</div></div>
+            <div style="background:var(--r-lt);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.67vw;font-weight:700;color:var(--r)">즈냐나</div><div style="font-size:.6vw;color:var(--st)">지식과 지혜</div></div>
+            <div style="background:var(--r-lt);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.67vw;font-weight:700;color:var(--r)">카르마</div><div style="font-size:.6vw;color:var(--st)">올바른 행위</div></div>
+            <div style="background:var(--r-lt);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.67vw;font-weight:700;color:var(--r)">하타</div><div style="font-size:.6vw;color:var(--st)">신체 단련</div></div>
+            <div style="background:var(--r);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.67vw;font-weight:700;color:#fff">라자★</div><div style="font-size:.6vw;color:rgba(255,255,255,.8)">명상</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--r-lt)">🔄</div><div class="ctitle">4단계 생활기(四住期)</div></div>
+          <div style="display:flex;flex-direction:column;gap:.38%">
+            <div class="srow"><div class="nbadge" style="background:#e88080">①</div><div class="cdesc"><strong>학생기</strong> — 학문·수양, 지식·인격·자기절제를 기르는 시기</div></div>
+            <div class="srow"><div class="nbadge" style="background:#d86060">②</div><div class="cdesc"><strong>가장기</strong> — 결혼·가정, 사회적 책임과 의무를 수행하는 시기</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--r)">③</div><div class="cdesc"><strong>임주기</strong> — 가정 책임을 넘기고 세속에서 물러나 수행에 힘쓰는 시기</div></div>
+            <div class="srow" style="background:#620808;border-color:#620808"><div class="nbadge" style="background:rgba(255,255,255,.15)">④</div><div class="cdesc" style="color:#fff"><strong>유행기</strong> — 모든 세속 집착을 버리고 해탈을 위해 수행에 전념</div></div>
+          </div>
+        </div>
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--r-lt)">⚖️</div><div class="ctitle">윤리와 덕목</div></div>
+          <div class="cdesc">윤회사상에 따라 현생의 업이 내세를 결정 → 고행·금욕·자기정화 강조. 브라만: 속죄·절제·관용·지식·영성 / 크샤트리아: 용맹·명예·인내</div>
+        </div>
+        <div class="summary sum-a">
+          <div class="summary-icon">✨</div>
+          <div><div class="summary-title">이상적인 삶</div><div class="summary-body">신에 대한 헌신·금욕·선행·명상을 실천하며, 요가 수행을 통해 <strong>범아일여(梵我一如)를 체득</strong>하고 해탈(Mokṣa)에 이르는 것</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">07</div>
+</div>
+
+<!-- ══ 08 불교 ══ -->
+<div class="slide bg-p" id="s8">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--p-lt);font-family:var(--sf);font-weight:700;color:var(--p);font-size:1.4vw">佛</div>
+      <div>
+        <div class="ph-label" style="color:var(--p)">PART 02 · 불교 (Buddhism) — 동양의 대표 심리치료 체계</div>
+        <div class="ph-title">기본 사상과 사성제(四聖諦) — 각 제(諦)의 핵심 내용과 세부 특징</div>
+        <div class="ph-sub">고통을 체계적으로 분석하고 해결하는 구조를 갖추어 동양의 대표적인 심리치료 체계로 평가받는다</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g4" style="flex:1">
+      <!-- 고제 -->
+      <div class="wcard" style="display:flex;flex-direction:column;gap:.5%">
+        <div style="background:var(--p);border-radius:6px;padding:.5% .85%">
+          <div style="font-size:.72vw;font-weight:700;color:#fff">① 고제(苦諦)</div>
+          <div style="font-size:.62vw;color:rgba(255,255,255,.8)">고통의 현상론</div>
+        </div>
+        <div style="background:var(--p-lt);border-radius:5px;padding:.5% .8%">
+          <div style="font-size:.68vw;font-weight:700;color:var(--p)">삶은 다양한 고통으로 이루어져 있다</div>
+        </div>
+        <div class="bl">
+          <div class="bi"><div class="dot" style="background:var(--p)"></div><span><strong>사고(四苦)</strong>: 생·노·병·사</span></div>
+          <div class="bi"><div class="dot" style="background:var(--p)"></div><span><strong>팔고(八苦)</strong>: 사고 + 애별이고·원증회고·구부득고·오음성고</span></div>
+          <div class="bi"><div class="dot" style="background:var(--p)"></div><span>번뇌(百八煩惱): 마음을 어지럽히는 정신적 장애</span></div>
+        </div>
+        <div style="margin-top:auto;background:var(--p-lt);border-radius:5px;padding:.4% .7%;font-size:.62vw;color:var(--p)">심리: 고통의 현상을 설명하는 단계</div>
+      </div>
+      <!-- 집제 -->
+      <div class="wcard" style="display:flex;flex-direction:column;gap:.5%">
+        <div style="background:#9b59b6;border-radius:6px;padding:.5% .85%">
+          <div style="font-size:.72vw;font-weight:700;color:#fff">② 집제(集諦)</div>
+          <div style="font-size:.62vw;color:rgba(255,255,255,.8)">고통의 원인론</div>
+        </div>
+        <div style="background:#f8f0ff;border-radius:5px;padding:.5% .8%">
+          <div style="font-size:.68vw;font-weight:700;color:#9b59b6">고통은 무명·집착·욕망에서 발생</div>
+        </div>
+        <div class="bl">
+          <div class="bi"><div class="dot" style="background:#9b59b6"></div><span><strong>무명(無明)</strong>: 존재의 참된 모습을 모르는 근본 무지</span></div>
+          <div class="bi"><div class="dot" style="background:#9b59b6"></div><span>무명→망념→집착→번뇌→고통</span></div>
+          <div class="bi"><div class="dot" style="background:#9b59b6"></div><span><strong>연기설</strong>: 모든 것은 인연(因緣)에 의해 발생</span></div>
+          <div class="bi"><div class="dot" style="background:#9b59b6"></div><span><strong>유식론</strong>: 모든 것은 의식(識)의 작용</span></div>
+        </div>
+        <div style="margin-top:auto;background:#f8f0ff;border-radius:5px;padding:.4% .7%;font-size:.62vw;color:#9b59b6">심리: 집착과 욕망이 고통의 원인</div>
+      </div>
+      <!-- 멸제 -->
+      <div class="wcard" style="display:flex;flex-direction:column;gap:.5%">
+        <div style="background:var(--g);border-radius:6px;padding:.5% .85%">
+          <div style="font-size:.72vw;font-weight:700;color:#fff">③ 멸제(滅諦)</div>
+          <div style="font-size:.62vw;color:rgba(255,255,255,.8)">수행의 목표론</div>
+        </div>
+        <div style="background:var(--g-lt);border-radius:5px;padding:.5% .8%">
+          <div style="font-size:.68vw;font-weight:700;color:var(--g)">고통은 완전히 소멸될 수 있다</div>
+        </div>
+        <div class="bl">
+          <div class="bi"><div class="dot" style="background:var(--g)"></div><span><strong>열반(涅槃)</strong>: 욕망·집착·번뇌가 소멸된 상태</span></div>
+          <div class="bi"><div class="dot" style="background:var(--g)"></div><span><strong>해탈(解脫)</strong>: 윤회와 속박으로부터 자유</span></div>
+          <div class="bi"><div class="dot" style="background:var(--g)"></div><span>오위설: 자량→가행→통달→수습→구경위</span></div>
+        </div>
+        <div style="margin-top:auto;background:var(--g-lt);border-radius:5px;padding:.4% .7%;font-size:.62vw;color:var(--g)">심리: 해탈·열반의 가능성 제시</div>
+      </div>
+      <!-- 도제 -->
+      <div class="wcard" style="display:flex;flex-direction:column;gap:.5%">
+        <div style="background:var(--b);border-radius:6px;padding:.5% .85%">
+          <div style="font-size:.72vw;font-weight:700;color:#fff">④ 도제(道諦)</div>
+          <div style="font-size:.62vw;color:rgba(255,255,255,.8)">수행의 방법론</div>
+        </div>
+        <div style="background:var(--b-lt);border-radius:5px;padding:.5% .8%">
+          <div style="font-size:.68vw;font-weight:700;color:var(--b)">팔정도·육바라밀·삼학으로 해탈에</div>
+        </div>
+        <div class="bl">
+          <div class="bi"><div class="dot" style="background:var(--b)"></div><span><strong>팔정도</strong>: 정견·정사·정어·정업·정명·정근·정념·정정</span></div>
+          <div class="bi"><div class="dot" style="background:var(--b)"></div><span><strong>육바라밀</strong>: 보시·지계·인욕·정진·선정·지혜</span></div>
+          <div class="bi"><div class="dot" style="background:var(--b)"></div><span><strong>삼학(三學)</strong>: 계(戒)·정(定)·혜(慧)</span></div>
+        </div>
+        <div style="margin-top:auto;background:var(--b-lt);border-radius:5px;padding:.4% .7%;font-size:.62vw;color:var(--b)">심리: 고통 극복을 위한 실천 처방전</div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">08</div>
+</div>
+
+<!-- ══ 09 마음챙김 의미·배경·4특성 ══ -->
+<div class="slide bg-p" id="s9">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--p-lt)">🧘</div>
+      <div>
+        <div class="ph-label" style="color:var(--p)">PART 03 · 마음챙김</div>
+        <div class="ph-title">마음챙김의 의미와 배경 — 4가지 특성 · 핵심 요소</div>
+        <div class="ph-sub">불교 위빠사나 명상에서 유래한 마음챙김은 현대 심리치료의 핵심 기법으로 자리잡았다</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <!-- 의미 + 배경 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--p-lt)">💭</div><div class="ctitle">마음챙김(Mindfulness)의 의미</div></div>
+          <div style="background:var(--p-lt);border-radius:6px;padding:.65% .95%;margin:.3% 0">
+            <div style="font-size:.7vw;font-weight:700;color:var(--p)">자신의 마음에 떠오르는 현상들을 있는 그대로 바라보는 행위</div>
+            <div class="cdesc" style="margin-top:.2%">현재 경험에 주의를 집중하여 <span class="hl-p">비판단적·비평가적 태도</span>로 알아차리고 수용하는 것. 번뇌로부터 벗어나는 데 도움을 준다.</div>
+          </div>
+          <div class="cdesc">인간은 일상적으로 마음의 초점을 과거나 미래에 두고 경험에 평가적 태도를 취한다. 마음챙김은 이러한 <strong>습관적 태도에서 벗어나</strong> 현재 경험을 있는 그대로 알아차리도록 돕는다.</div>
+        </div>
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--p-lt)">🪷</div><div class="ctitle">불교적 배경 — 위빠사나 명상</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7%;margin:.35% 0">
+            <div style="background:var(--p-lt);border-radius:5px;padding:.6% .85%">
+              <div style="font-size:.68vw;font-weight:700;color:var(--p)">지법(止法)</div>
+              <div class="cdesc" style="margin-top:.15%">한 대상에 집중하여 마음을 맑고 고요하게 하는 수행 → 집중력의 기초</div>
+            </div>
+            <div style="background:var(--p-lt);border-radius:5px;padding:.6% .85%">
+              <div style="font-size:.68vw;font-weight:700;color:var(--p)">관법(觀法)</div>
+              <div class="cdesc" style="margin-top:.15%">마음 현상을 있는 그대로 관찰 → <span class="hl-p">마음챙김의 직접적 뿌리</span></div>
+            </div>
+          </div>
+          <div class="cdesc"><strong>위빠사나(Vipassanā) 명상</strong>: 관법 수행에 해당, 핵심이 바로 마음챙김. 현대 심리치료와 결합 → MBSR·DBT·MBCT·ACT의 공통 기반.</div>
+        </div>
+      </div>
+      <!-- 4특성 + 핵심요소 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--p-lt)">🔍</div><div class="ctitle">우 빤디따 시야도의 4가지 특성</div></div>
+          <div style="display:flex;flex-direction:column;gap:.4%">
+            <div class="srow"><div class="nbadge" style="background:var(--p)">①</div><div class="cdesc"><strong>즉시성</strong> — 현재 일어나는 경험을 즉각적으로 알아차리는 것</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--p)">②</div><div class="cdesc"><strong>들뜨지 않음</strong> — 대상에 흔들리지 않고 평정심을 유지하는 것</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--p)">③</div><div class="cdesc"><strong>비조작</strong> — 경험을 바꾸려 하지 않고 있는 그대로 바라보는 것</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--p)">④</div><div class="cdesc"><strong>보호함</strong> — 마음을 바르게 지켜 번뇌에 휩쓸리지 않도록 하는 것</div></div>
+          </div>
+        </div>
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--p-lt)">🔑</div><div class="ctitle">핵심 요소 (Dimidjian &amp; Linehan)</div></div>
+          <div style="display:flex;flex-direction:column;gap:.4%">
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">①</div><div class="cdesc"><strong>알아차림</strong> — 자신의 경험을 의식적으로 자각하는 것</div></div>
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">②</div><div class="cdesc"><strong>명명하기</strong> — 경험을 적절한 언어로 표현하는 것</div></div>
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">③</div><div class="cdesc"><strong>비판단적 수용</strong> — 평가하지 않고 그대로 받아들이는 것</div></div>
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">④</div><div class="cdesc"><strong>현재 순간 집중</strong> — 지금 이 순간의 경험에 주의를 기울이는 것</div></div>
+          </div>
+        </div>
+        <div class="summary sum-p">
+          <div class="summary-icon">💡</div>
+          <div><div class="summary-title">Kabat-Zinn의 핵심 관점</div><div class="summary-body">마음챙김은 현재 순간에 주의를 집중하는 능력을 향상시킨다. 의도적으로 몸·마음을 관찰하고 체험을 <strong>있는 그대로 수용</strong>하도록 돕는다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">09</div>
+</div>
+
+<!-- ══ 10 전문가 관점 + 기능 + MBSR ══ -->
+<div class="slide bg-p" id="s10">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--p-lt)">🌿</div>
+      <div>
+        <div class="ph-label" style="color:var(--p)">PART 03 · 마음챙김</div>
+        <div class="ph-title">전문가 관점 비교 · 심리치유 기능 · MBSR 스트레스 완화 프로그램</div>
+        <div class="ph-sub">다양한 전문가들이 마음챙김을 어떻게 정의하는지 비교하고, 심리치료적 기능과 MBSR을 살펴본다</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g3" style="flex:1">
+      <!-- 전문가 관점 비교 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--p-lt)">🔬</div><div class="sec-title">전문가별 관점 비교</div></div>
+        <div class="wcard" style="flex:1">
+          <table class="tbl">
+            <thead><tr style="background:var(--bg)"><th style="text-align:left;color:var(--p)">학자</th><th style="text-align:left;color:var(--st)">핵심 관점</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:700;color:var(--p);white-space:nowrap">Kabat-Zinn</td><td>현재 순간 주의 집중·의도적 관찰·수용적 태도</td></tr>
+              <tr><td style="font-weight:700;color:var(--p);white-space:nowrap">Teasdale</td><td>생각·감정을 현실이 아닌 <span class="hl-p">정신적 사건</span>으로 인식</td></tr>
+              <tr><td style="font-weight:700;color:var(--p);white-space:nowrap">Germer</td><td>현재 경험을 수용적으로 자각하여 알아차리는 것</td></tr>
+              <tr><td style="font-weight:700;color:var(--p);white-space:nowrap">Linehan</td><td>알아차림·명명하기·비판단적 수용·현재 집중</td></tr>
+            </tbody>
+          </table>
+          <div class="summary sum-p" style="margin-top:.5%">
+            <div class="summary-icon">✅</div>
+            <div><div class="summary-title">공통점 — 메타심리적 태도</div><div class="summary-body">현재 경험을 비판단적으로 알아차리고 수용하는 것. 경험 자체보다 <strong>경험을 대하는 태도</strong>가 더 중요하다.</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- 심리치유 기능 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--g-lt)">💊</div><div class="sec-title">심리치유적 기능 (4가지)</div></div>
+        <div style="display:flex;flex-direction:column;gap:.5%;flex:1">
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">①</div><div class="ctitle" style="color:var(--g)">탈동일시</div></div><div class="cdesc">관찰자아가 체험자아에 함몰되지 않고 거리를 두고 바라봄. 정서적 반응 감소.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">②</div><div class="ctitle" style="color:var(--g)">자기통찰 증진</div></div><div class="cdesc">현재의 자기경험에 집중하여 세밀한 속성과 변화를 알아차림. 자기이해가 깊어짐.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">③</div><div class="ctitle" style="color:var(--g)">인내력 향상</div></div><div class="cdesc">고통과 불안을 유발하는 경험에 반복 노출. 심리적 경험에 대한 인내력이 향상됨.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">④</div><div class="ctitle" style="color:var(--g)">정서적 평정</div></div><div class="cdesc">판단과 평가를 멈추고 수용적 태도를 통해 <span class="hl-g">정서적 평정과 심리적 자유</span> 획득.</div></div>
+        </div>
+      </div>
+      <!-- MBSR -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--p-lt)">📅</div><div class="sec-title">MBSR — 스트레스 완화 (Kabat-Zinn, 1979)</div></div>
+        <div class="wcard">
+          <div style="background:var(--p-lt);border-radius:6px;padding:.6% .9%;margin-bottom:.5%">
+            <div style="font-size:.7vw;font-weight:700;color:var(--p)">핵심 원리</div>
+            <div style="font-size:.7vw;font-style:italic;color:var(--p)">"자동반응 → 숙고반응으로의 전환"</div>
+          </div>
+          <div class="cdesc" style="margin-bottom:.5%">생활스트레스·만성통증·불안장애·수면장애 대상 · 8주 집중 마음챙김 훈련</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35%">
+            <div class="srow"><div class="nbadge" style="background:#a78bfa">1주</div><div class="cdesc">방황하는 마음·7가지 기본 태도</div></div>
+            <div class="srow"><div class="nbadge" style="background:#9168e8">2주</div><div class="cdesc">Doing→Being Mode 전환</div></div>
+            <div class="srow"><div class="nbadge" style="background:#7c3aed">3주</div><div class="cdesc">호흡 훈련·마음 분주함 인식</div></div>
+            <div class="srow"><div class="nbadge" style="background:#6d28d9">4주</div><div class="cdesc">감정·생각 변화 알아차림</div></div>
+            <div class="srow"><div class="nbadge" style="background:#5b21b6">5주</div><div class="cdesc">현재에 머물기</div></div>
+            <div class="srow"><div class="nbadge" style="background:#4c1d95">6주</div><div class="cdesc">하타요가 마음챙김</div></div>
+            <div class="srow"><div class="nbadge" style="background:#3b0d8a">7주</div><div class="cdesc">묵언수행·마음챙김의 날</div></div>
+            <div class="srow" style="background:#1e0050;border-color:#1e0050"><div class="nbadge" style="background:rgba(255,255,255,.15)">8주</div><div class="cdesc" style="color:#fff">자신만의 명상법 확립</div></div>
+          </div>
+        </div>
+        <div class="summary sum-p">
+          <div class="summary-icon">📊</div>
+          <div><div class="summary-title">효과 (메타분석 64개 연구)</div><div class="summary-body">행복감 증진 · 우울 감소 · 불안 완화 · 불면 완화 · 만성통증 완화</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">10</div>
+</div>
+
+<!-- S11 DBT/MBCT/ACT -->
+<div class="slide bg-p" id="s11">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--p-lt)">⚖️</div>
+      <div>
+        <div class="ph-label" style="color:var(--p)">PART 03 · 마음챙김 기반 심리치료</div>
+        <div class="ph-title">DBT · MBCT · ACT — 각 치료법의 개요와 핵심 특성 비교</div>
+        <div class="ph-sub">고통을 없애는 것보다 수용하고 그 속에서 가치 있는 삶을 사는 것 — 세 치료법의 공통 방향</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g3" style="flex:1">
+      <!-- DBT -->
+      <div style="display:flex;flex-direction:column;gap:.6%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">🔵</div><div class="sec-title" style="color:var(--b)">DBT — 변증법적 행동치료</div></div>
+        <div style="font-size:.62vw;color:var(--st);margin-bottom:.3%">Marsha Linehan (1993) · 경계선 성격장애</div>
+        <div class="wcard">
+          <div style="background:var(--b-lt);border-radius:6px;padding:.6% .9%;margin-bottom:.4%">
+            <div style="font-size:.7vw;font-weight:700;color:var(--b)">수용과 변화의 변증법적 균형</div>
+            <div class="cdesc">"지금 이 모습 그대로 수용받으면서 동시에 변화를 향해"</div>
+          </div>
+          <div style="font-size:.67vw;font-weight:700;color:var(--st);margin-bottom:.25%">정서적 취약성 3특징</div>
+          <div class="bl" style="margin-bottom:.4%">
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>정서자극에 매우 <span class="hl-b">과민</span>하게 반응</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>정서자극에 매우 <span class="hl-b">강렬하게</span> 반응</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>평상시 정서로 <span class="hl-b">회복이 느림</span></span></div>
+          </div>
+          <div style="font-size:.67vw;font-weight:700;color:var(--st);margin-bottom:.25%">3가지 마음상태</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4%">
+            <div style="background:var(--b-lt);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.65vw;font-weight:700;color:var(--b)">합리적 마음</div><div style="font-size:.6vw;color:var(--st)">논리·사실</div></div>
+            <div style="background:var(--r-lt);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.65vw;font-weight:700;color:var(--r)">감정적 마음</div><div style="font-size:.6vw;color:var(--st)">정서가 지배</div></div>
+            <div style="background:var(--b);border-radius:5px;padding:.5%;text-align:center"><div style="font-size:.65vw;font-weight:700;color:#fff">지혜로운 마음★</div><div style="font-size:.6vw;color:rgba(255,255,255,.8)">합리+감정 통합</div></div>
+          </div>
+        </div>
+        <div class="summary sum-b">
+          <div class="summary-icon">🎯</div>
+          <div><div class="summary-title">4기술</div><div class="summary-body">마음챙김 · 고통감내 · 정서조절 · 대인효율성</div></div>
+        </div>
+      </div>
+      <!-- MBCT -->
+      <div style="display:flex;flex-direction:column;gap:.6%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--p-lt)">🟣</div><div class="sec-title" style="color:var(--p)">MBCT — 마음챙김 인지치료</div></div>
+        <div style="font-size:.62vw;color:var(--st);margin-bottom:.3%">Teasdale·Segal 등 (2002) · 우울증 재발 방지</div>
+        <div class="wcard" style="flex:1">
+          <div style="background:var(--p-lt);border-radius:6px;padding:.6% .9%;margin-bottom:.4%">
+            <div style="font-size:.7vw;font-weight:700;color:var(--p)">탈중심화 — 생각을 정신적 사건으로 바라보기</div>
+            <div class="cdesc">"생각은 사실이 아니다 — 한 걸음 물러서기"</div>
+          </div>
+          <div class="bl">
+            <div class="bi"><div class="dot" style="background:var(--p)"></div><span>인지치료(CBT) + MBSR 통합 (8주 집단치료)</span></div>
+            <div class="bi"><div class="dot" style="background:var(--p)"></div><span><span class="hl-p">행위양식(Doing)</span> → <span class="hl-p">존재양식(Being)</span>으로 전환</span></div>
+            <div class="bi"><div class="dot" style="background:var(--p)"></div><span>상위인지적 자각: 생각과 자신을 동일시하지 않기</span></div>
+            <div class="bi"><div class="dot" style="background:var(--p)"></div><span>자동적 사고의 영향력 약화 → 우울 재발 방지</span></div>
+          </div>
+        </div>
+        <div class="summary sum-p">
+          <div class="summary-icon">🎯</div>
+          <div><div class="summary-title">목표</div><div class="summary-body">자동적 사고 약화, <strong>우울증 재발 방지</strong></div></div>
+        </div>
+      </div>
+      <!-- ACT -->
+      <div style="display:flex;flex-direction:column;gap:.6%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--g-lt)">🟢</div><div class="sec-title" style="color:var(--g)">ACT — 수용전념치료</div></div>
+        <div style="font-size:.62vw;color:var(--st);margin-bottom:.3%">Steven Hayes (1999) · 3세대 인지행동치료</div>
+        <div class="wcard" style="flex:1">
+          <div style="background:var(--g-lt);border-radius:6px;padding:.6% .9%;margin-bottom:.4%">
+            <div style="font-size:.7vw;font-weight:700;color:var(--g)">심리적 유연성 — 가치에 기반한 행동 지속</div>
+            <div class="cdesc">"좋은 기분이 아니라 좋은 행동이 목표"</div>
+          </div>
+          <div class="bl" style="margin-bottom:.4%">
+            <div class="bi"><div class="dot" style="background:var(--g)"></div><span><span class="hl-g">경험 회피</span>: 고통 통제 시도 → 역설적 강화</span></div>
+            <div class="bi"><div class="dot" style="background:var(--g)"></div><span><span class="hl-g">인지적 융합</span>: 생각을 현실로 동일시</span></div>
+          </div>
+          <div style="font-size:.67vw;font-weight:700;color:var(--st);margin-bottom:.25%">심리적 유연성 6요소</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35%">
+            <div class="srow"><div class="nbadge" style="background:var(--g)">①</div><div class="cdesc">수용(Acceptance)</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--g)">②</div><div class="cdesc">탈융합(Defusion)</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--g)">③</div><div class="cdesc">맥락으로서의 자기</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--g)">④</div><div class="cdesc">현재 순간 접촉</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--g)">⑤</div><div class="cdesc">가치(Values)</div></div>
+            <div class="srow" style="background:#064e35;border-color:#064e35"><div class="nbadge" style="background:rgba(255,255,255,.15)">⑥</div><div class="cdesc" style="color:#fff">전념 행동</div></div>
+          </div>
+        </div>
+        <div class="summary sum-g">
+          <div class="summary-icon">🎯</div>
+          <div><div class="summary-title">목표</div><div class="summary-body"><strong>심리적 유연성</strong> 증진, 경험 회피·융합 극복</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">11</div>
+</div>
+
+<!-- S12 자아초월 등장배경 -->
+<div class="slide bg-b" id="s12">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--b-lt)">🌌</div>
+      <div>
+        <div class="ph-label" style="color:var(--b)">PART 04 · 자아초월 심리치료</div>
+        <div class="ph-title">자아초월 심리학의 등장 배경 · 핵심 개념 · 목표</div>
+        <div class="ph-sub">기존 서양 심리학의 한계를 넘어, 동서양의 통합을 추구하는 자아초월 심리학의 탄생</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g3" style="flex:1">
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">📜</div><div class="sec-title">등장 배경</div></div>
+        <div class="wcard" style="flex:1">
+          <div class="bl">
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>기존 서양 심리학은 인간의 <span class="hl-b">초월적·영적 경험</span>을 충분히 다루지 못함</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>일부 심리학자들이 인간의 <strong>신비경험과 영성</strong>에 관심을 가지기 시작</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>William James, Carl Jung, Abraham Maslow 등의 선구적 역할</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>동양과 서양의 심리학을 <span class="hl-b">통합하려는 움직임</span>이 활발해짐</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span><strong>자아초월 심리학(Transpersonal Psychology)</strong>이 대표적 분야로 등장</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>대표 학자: <strong>Ken Wilber</strong> — 인간의 의식 확장과 영적 성장 연구</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">🔑</div><div class="sec-title">핵심 개념</div></div>
+        <div style="display:flex;flex-direction:column;gap:.5%;flex:1">
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">🌐</div><div class="ctitle">초월적 차원 탐구</div></div><div class="cdesc">인간 경험의 영적·초월적 차원 연구. 개인의 자아를 넘어서는 경험과 의식 상태에 관심.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">📈</div><div class="ctitle">의식 수준의 다양성</div></div><div class="cdesc">인간 의식은 단일하지 않으며, <span class="hl-b">전개인적·개인적·초개인적 수준</span>으로 발달할 수 있다.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">🔗</div><div class="ctitle">동서양 통합</div></div><div class="cdesc">심리학·종교·철학·과학 등을 통합적으로 이해하려는 이론 체계.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">🚀</div><div class="ctitle">영적 성장의 중요성</div></div><div class="cdesc">인간의 발달은 자아 형성에서 끝나지 않고 <span class="hl-b">자아를 초월하는 방향</span>으로 나아간다.</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">🎯</div><div class="sec-title">치료 목표</div></div>
+        <div style="display:flex;flex-direction:column;gap:.5%;flex:1">
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">🌱</div><div class="ctitle">인간의 치유와 성장 촉진</div></div><div class="cdesc">심리적 고통 해결을 넘어선 전인적 성장 지원.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">✨</div><div class="ctitle">자아 초월과 영적 발달</div></div><div class="cdesc">개인 자아를 넘어서는 경험과 영적 성장 지원.</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--b-lt)">🔭</div><div class="ctitle">잠재능력과 의미 탐색</div></div><div class="cdesc">인간의 잠재능력과 삶의 궁극적 의미 탐색.</div></div>
+        </div>
+        <div class="summary sum-b">
+          <div class="summary-icon">💡</div>
+          <div><div class="summary-title">핵심 의의</div><div class="summary-body">서양은 <strong>증상 완화·적응</strong>, 자아초월은 <strong>초개인적·후인습적 발달</strong>을 궁극 목표로 삼는다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">12</div>
+</div>
+
+<!-- S13 Ken Wilber + 4상한 -->
+<div class="slide bg-b" id="s13">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--b-lt)">🔮</div>
+      <div>
+        <div class="ph-label" style="color:var(--b)">PART 04 · Ken Wilber</div>
+        <div class="ph-title">Ken Wilber의 통합심리학 · 4상한의 구성 · 핵심 주장</div>
+        <div class="ph-sub">동서양 사상·심리학·과학·종교를 통합한 자아초월 심리학의 대표 학자 — "인간을 한 가지 관점으로만 이해해서는 안 된다"</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <!-- 4상한 -->
+      <div>
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">⊞</div><div class="sec-title">인간을 이해하는 4가지 관점 — 4상한(Quadrants)</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7%;height:82%">
+          <div class="wcard">
+            <div class="ctop"><div class="cicon" style="background:var(--p-lt)">🧠</div><div class="ctitle" style="color:var(--p)">좌상(UL) — 나(I) · 개인 내면</div></div>
+            <div class="cdesc">개인의 감정, 생각, 의식, 영적 경험. 밖에서 직접 볼 수 없는 주관적 세계. Ex) 행복감·불안·명상 경험 → Freud 정신분석 영역</div>
+          </div>
+          <div class="wcard">
+            <div class="ctop"><div class="cicon" style="background:var(--g-lt)">🏃</div><div class="ctitle" style="color:var(--g)">우상(UR) — 그것(IT) · 개인 외면</div></div>
+            <div class="cdesc">행동, 신체, 뇌 활동, 생리적 변화. 과학적으로 측정 가능한 객관적 세계. Ex) 뇌파·신체 반응 → Skinner 행동주의 영역</div>
+          </div>
+          <div class="wcard">
+            <div class="ctop"><div class="cicon" style="background:var(--a-lt)">🤝</div><div class="ctitle" style="color:var(--a)">좌하(LL) — 우리(WE) · 집단 내면</div></div>
+            <div class="cdesc">공동체가 공유하는 문화·가치관. 언어, 도덕, 전통, 세계관. Ex) 공동체 의식·전통 → Gadamer 해석학 영역</div>
+          </div>
+          <div class="wcard">
+            <div class="ctop"><div class="cicon" style="background:var(--r-lt)">🏛️</div><div class="ctitle" style="color:var(--r)">우하(LR) — 그것들(ITS) · 집단 외면</div></div>
+            <div class="cdesc">사회의 구조와 시스템. 정치제도, 경제구조, 환경·생태. Ex) 법·제도·사회 구조 → Marx 경제이론 영역</div>
+          </div>
+        </div>
+      </div>
+      <!-- Wilber 특징 + 핵심주장 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">👤</div><div class="sec-title">Ken Wilber — 통합심리학의 특징</div></div>
+        <div class="wcard">
+          <div class="bl">
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>동양철학과 영성에 깊은 관심 — &lt;도덕경&gt; 등의 영향</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>심리학·종교·철학·과학을 <span class="hl-b">통합적으로 이해</span>하려는 통합심리학</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>인간 의식을 <strong>3수준 7단계</strong>로 구분하여 체계화</span></div>
+            <div class="bi"><div class="dot" style="background:var(--b)"></div><span>AQAL 모델: 인간 경험을 여러 차원·수준에서 통합적으로 이해</span></div>
+          </div>
+        </div>
+        <div class="summary sum-b" style="flex:1">
+          <div class="summary-icon">💡</div>
+          <div>
+            <div class="summary-title">Wilber의 핵심 주장</div>
+            <div class="summary-body" style="line-height:1.7">인간 문제를 <strong>한 가지 관점으로만 이해해서는 안 된다</strong>.<br>우울증 하나도 좌상(감정·의식) + 우상(뇌 기능·신체) + 좌하(가족·문화) + 우하(사회·제도)를 모두 함께 고려해야 한다.<br><br>인간의 발달은 자아 형성에서 끝나지 않고 <strong>자아를 초월하는 방향으로 나아간다</strong>.</div>
+          </div>
+        </div>
+        <div style="background:var(--b-lt);border:1px solid var(--b-md);border-radius:7px;padding:.6% 1%">
+          <div style="font-size:.67vw;font-weight:700;color:var(--b);margin-bottom:.2%">전체 내용 핵심 정리</div>
+          <div class="cdesc">개인(나·그것) + 집단(우리·그것들) / 내면(주관) + 외면(객관) — 이 4가지를 모두 함께 고려하는 것이 통합적 이해의 핵심.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">13</div>
+</div>
+
+<!-- S14 AQAL -->
+<div class="slide bg-b" id="s14">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--b-lt)">🌐</div>
+      <div>
+        <div class="ph-label" style="color:var(--b)">PART 04 · AQAL 통합 모델</div>
+        <div class="ph-title">온 상한 온 수준(AQAL) — 인간을 이해하는 5가지 요소</div>
+        <div class="ph-sub">한 가지 관점이 아니라 모든 관점, 모든 수준에서 인간을 이해하려는 통합 모델</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g3" style="flex:1">
+      <div style="display:flex;flex-direction:column;gap:.6%">
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--b-lt)">⊞</div><div class="ctitle" style="color:var(--b)">① 상한(Quadrants)</div></div>
+          <div class="cdesc">인간은 네 가지 관점에서 이해됨: <span class="hl-b">나(I) · 그것(IT) · 우리(WE) · 그것들(ITS)</span>. 개인과 집단, 내면과 외면의 모든 관점에서 이해되어야 한다.</div>
+        </div>
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--b-lt)">📊</div><div class="ctitle" style="color:var(--b)">② 발달라인(Lines)</div></div>
+          <div class="cdesc">인간의 발달이 이루어지는 여러 영역. Ex) 인지능력, 정서, 창의성, 도덕성, 영성 등. 사람마다 발달라인별로 <span class="hl-b">서로 다른 발달수준</span>을 나타낼 수 있다.</div>
+        </div>
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--b-lt)">📈</div><div class="ctitle" style="color:var(--b)">③ 발달수준(Levels)</div></div>
+          <div class="cdesc">각 발달라인이 어느 정도까지 성장했는지. 의식 발달: <span class="hl-b">전개인적 → 개인적 → 초개인적 수준</span>으로 구분.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.6%">
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--b-lt)">🌊</div><div class="ctitle" style="color:var(--b)">④ 상태(States)</div></div>
+          <div class="cdesc">일시적으로 경험하는 의식의 측면. Ex) 각성, 수면, 꿈, 신비체험. <span class="hl-b">변성의식상태</span>: 명상·최면 등으로 나타나는 의식. 상태는 일시적이며 발달수준과 구별된다.</div>
+        </div>
+        <div class="wcard">
+          <div class="ctop"><div class="cicon" style="background:var(--b-lt)">🎭</div><div class="ctitle" style="color:var(--b)">⑤ 유형(Types)</div></div>
+          <div class="cdesc">앞의 네 범주로 설명할 수 없는 개인의 특성. Ex) 남성성·여성성, 융의 성격유형, 에니어그램 9가지 유형. 개인이 나타내는 다양한 특성의 차이를 설명.</div>
+        </div>
+        <div class="summary sum-b" style="flex:1">
+          <div class="summary-icon">✅</div>
+          <div><div class="summary-title">AQAL 모델 핵심</div><div class="summary-body">인간을 앞선 다섯 가지 범주에서 <strong>통합적으로 이해</strong>하려는 모델. 한 가지 요소만으로는 인간을 완전히 이해할 수 없다.</div></div>
+        </div>
+      </div>
+      <!-- 예시 -->
+      <div style="display:flex;flex-direction:column;gap:.6%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">🔍</div><div class="sec-title">AQAL 적용 — 우울증 이해</div></div>
+        <div style="display:flex;flex-direction:column;gap:.5%;flex:1">
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--p-lt)">🧠</div><div class="ctitle" style="color:var(--p)">좌상 (나)</div></div><div class="cdesc">개인이 느끼는 슬픔·무기력감·절망</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--g-lt)">🔬</div><div class="ctitle" style="color:var(--g)">우상 (그것)</div></div><div class="cdesc">뇌의 세로토닌 부족·신체 상태</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--a-lt)">👨‍👩‍👧</div><div class="ctitle" style="color:var(--a)">좌하 (우리)</div></div><div class="cdesc">가족·문화적 관계와 영향</div></div>
+          <div class="wcard"><div class="ctop"><div class="cicon" style="background:var(--r-lt)">🏛️</div><div class="ctitle" style="color:var(--r)">우하 (그것들)</div></div><div class="cdesc">사회적 환경·제도·경제적 압박</div></div>
+        </div>
+        <div style="background:var(--b-lt);border:1px solid var(--b-md);border-radius:6px;padding:.5% .85%;font-size:.65vw;color:var(--b);font-weight:700;text-align:center">4가지를 모두 함께 고려해야 한다</div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">14</div>
+</div>
+
+<!-- S15 의식 7단계 -->
+<div class="slide bg-b" id="s15">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--b-lt)">🌱</div>
+      <div>
+        <div class="ph-label" style="color:var(--b)">PART 04 · 의식 발달</div>
+        <div class="ph-title">의식의 발달 단계 7단계 — 핵심 개념과 각 단계 설명</div>
+        <div class="ph-sub">가장 낮은 수준(가면)에서 시작해 우주와 완전히 합일하는 일심 수준으로 — 자기정체성의 점진적 확대</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g54" style="flex:1">
+      <!-- 피라미드 -->
+      <div class="wcard" style="display:flex;flex-direction:column;gap:.35%">
+        <div class="ctop"><div class="cicon" style="background:var(--b-lt)">📐</div><div class="ctitle">의식 발달 7단계 피라미드</div></div>
+        <div class="pyr">
+          <div class="pr" style="background:#0a1e36;color:#fff;width:56%;margin:0 auto"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;flex:1">L7 일심(一心)</span><span style="font-size:.62vw;color:#80c0f8">우주와 완전한 합일</span></div>
+          <div class="pr" style="background:#1a3060;color:#fff;width:64%;margin:0 auto"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;flex:1">L6 초개인 수준</span><span style="font-size:.62vw;color:#c0d8f8">개인 경계 초월</span></div>
+          <div class="pr" style="background:#2050a0;color:#fff;width:72%;margin:0 auto"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;flex:1">L5 실존 수준</span><span style="font-size:.62vw;color:#d0e8ff">삶의 의미·존재 고민</span></div>
+          <div class="pr" style="background:var(--b);color:#fff;width:80%;margin:0 auto"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;flex:1">L4 생물사회적 수준</span><span style="font-size:.62vw;color:rgba(255,255,255,.8)">사회·문화 가치관 내면화</span></div>
+          <div class="pr" style="background:#5090e0;color:#fff;width:88%;margin:0 auto"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;flex:1">L3 자아 수준 ★ 현대인 평균</span><span style="font-size:.62vw;color:rgba(255,255,255,.8)">심리적 자아 인식</span></div>
+          <div class="pr" style="background:#a0c4f0;width:94%;margin:0 auto"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;color:#082060;flex:1">L2 철학 수준</span><span style="font-size:.62vw;color:#082060">신념·가치관으로 자신 규정</span></div>
+          <div class="pr" style="background:#d0e8fc;width:100%"><span style="font-family:var(--sf);font-size:.7vw;font-weight:700;color:#082060;flex:1">L1 가면 수준</span><span style="font-size:.62vw;color:#082060">역할·지위·성격과 동일시</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:.2%">
+          <span style="font-size:.58vw;color:var(--st)">← 전개인적</span>
+          <span style="font-size:.58vw;color:var(--b)">개인적 →</span>
+          <span style="font-size:.58vw;color:#082060">← 초개인적</span>
+        </div>
+      </div>
+      <!-- 각 단계 설명 -->
+      <div style="display:flex;flex-direction:column;gap:.5%">
+        <div class="wcard" style="flex:1">
+          <div class="ctop"><div class="cicon" style="background:var(--b-lt)">📋</div><div class="ctitle">각 단계 핵심 설명</div></div>
+          <div style="display:flex;flex-direction:column;gap:.32%">
+            <div class="srow"><div class="nbadge" style="background:#d0e8fc;color:#082060">L1</div><div class="cdesc"><strong>가면</strong>: 사회적 역할·성격 등을 자신과 동일시, 일부만 '나'로 수용</div></div>
+            <div class="srow"><div class="nbadge" style="background:#a0c4f0;color:#082060">L2</div><div class="cdesc"><strong>철학</strong>: 특정 신념·가치관으로 자신을 규정, 이념 속에 자신을 가둠</div></div>
+            <div class="srow"><div class="nbadge" style="background:#5090e0">L3</div><div class="cdesc"><strong>자아★</strong>: 심리적 자아 인식 — 현대인 대부분의 수준</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--b)">L4</div><div class="cdesc"><strong>생물사회적</strong>: 언어·문화·사회 규범이 자신의 생각을 형성함을 인식</div></div>
+            <div class="srow"><div class="nbadge" style="background:#2050a0">L5</div><div class="cdesc"><strong>실존</strong>: 독립된 존재로 자각, 삶의 의미·책임과 자유를 고민</div></div>
+            <div class="srow"><div class="nbadge" style="background:#1a3060">L6</div><div class="cdesc"><strong>초개인</strong>: 개인 경계 초월, 자신과 타인의 구분이 약해짐</div></div>
+            <div class="srow" style="background:#0a1e36;border-color:#0a1e36"><div class="nbadge" style="background:rgba(255,255,255,.15)">L7</div><div class="cdesc" style="color:#fff"><strong>일심</strong>: 모든 분리·대립 소멸, 나와 우주의 완전한 합일</div></div>
+          </div>
+        </div>
+        <div class="summary sum-b">
+          <div class="summary-icon">⚠️</div>
+          <div><div class="summary-title">전·초 오류(Pre-Trans Fallacy)</div><div class="summary-body">전개인적(자아 미형성) ≠ 초개인적(자아 초월). 둘 다 비합리적으로 보일 수 있지만 의미가 전혀 다르다.</div></div>
+        </div>
+        <div style="background:var(--b-lt);border:1px solid var(--b-md);border-radius:6px;padding:.5% .85%">
+          <div style="font-size:.67vw;font-weight:700;color:var(--b);margin-bottom:.15%">아트만 프로젝트</div>
+          <div class="cdesc">현재의 자아를 유지하면서 동시에 우주와 하나가 되려는 인간의 근본적 추구 — 인간 발달의 근본 동력</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">15</div>
+</div>
+
+<!-- S16 ITP + ILP -->
+<div class="slide bg-b" id="s16">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--b-lt)">🏋️</div>
+      <div>
+        <div class="ph-label" style="color:var(--b)">PART 04 · 통합 수련</div>
+        <div class="ph-title">ITP 통합적 변형수련 · ILP 통합적 삶을 위한 수련</div>
+        <div class="ph-sub">자아초월을 실천적으로 지원하는 통합 수련 체계 — 몸·마음·영성을 균형 있게 성장시킨다</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--b-lt)">🔄</div><div class="sec-title">ITP — 통합적 변형수련 (Murphy &amp; Leonard)</div></div>
+        <div class="wcard">
+          <div style="font-size:.68vw;font-weight:700;color:var(--st);margin-bottom:.3%">4가지 원칙</div>
+          <div style="display:flex;flex-direction:column;gap:.35%">
+            <div class="srow"><div class="nbadge" style="background:var(--b)">①</div><div class="cdesc">장기간 규칙적 수련 필요</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--b)">②</div><div class="cdesc">몸·마음·가슴·영혼을 함께 수련</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--b)">③</div><div class="cdesc">다양한 멘토의 안내 필요</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--b)">④</div><div class="cdesc">최종 책임은 수련자 본인</div></div>
+          </div>
+        </div>
+        <div class="wcard" style="flex:1">
+          <div style="font-size:.68vw;font-weight:700;color:var(--st);margin-bottom:.3%">ITP Kate 프로그램 (40~50분)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4%">
+            <div class="srow"><div class="nbadge" style="background:#5090e0">1</div><div class="cdesc">신체 균형 잡기</div></div>
+            <div class="srow"><div class="nbadge" style="background:#5090e0">2</div><div class="cdesc">근육 이완</div></div>
+            <div class="srow"><div class="nbadge" style="background:#3870c0">3</div><div class="cdesc">호흡 훈련</div></div>
+            <div class="srow"><div class="nbadge" style="background:#3870c0">4</div><div class="cdesc">변형적 심상 작업</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--b)">5</div><div class="cdesc">자기 관찰</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--b)">6</div><div class="cdesc">명상</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--p-lt)">🌀</div><div class="sec-title">ILP — 통합적 삶을 위한 수련 (Wilber · AQAL 기반)</div></div>
+        <div class="wcard" style="flex:1">
+          <div style="font-size:.68vw;font-weight:700;color:var(--st);margin-bottom:.3%">핵심 모듈 — AQAL 상한과 연결</div>
+          <div style="display:flex;flex-direction:column;gap:.38%">
+            <div class="srow"><div class="nbadge" style="background:var(--p)">몸</div><div class="cdesc">운동, 요가, 태극권, 영양관리 <span style="color:var(--st)">(→우상)</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--p)">마음</div><div class="cdesc">독서, 공부, 다양한 관점 이해 <span style="color:var(--st)">(→좌상)</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--p)">영성</div><div class="cdesc">명상, 기도, 자비 실천 <span style="color:var(--st)">(→좌상)</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--p)">그림자</div><div class="cdesc">무의식 통합, 심리치료, 꿈 작업 <span style="color:var(--st)">(→좌상)</span></div></div>
+          </div>
+          <div style="font-size:.68vw;font-weight:700;color:var(--st);margin:.4% 0 .25%">보조 모듈</div>
+          <div style="display:flex;flex-direction:column;gap:.32%">
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">윤리</div><div class="cdesc">윤리적 행동과 자기절제 <span style="color:var(--st)">(→좌하)</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">일</div><div class="cdesc">직업 활동과 사회적 기여 <span style="color:var(--st)">(→좌하)</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:#7b3acc">관계</div><div class="cdesc">대화, 양육, 친밀한 관계 형성 <span style="color:var(--st)">(→우하)</span></div></div>
+          </div>
+        </div>
+        <div class="summary sum-p">
+          <div class="summary-icon">🎯</div>
+          <div><div class="summary-title">목표</div><div class="summary-body">불이적(不二的) 깨달음·일미(一味) — 개인의 신체·정신·영성을 균형 있게 성장시키고 사회적·관계적 성장도 강조</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">16</div>
+</div>
+
+<!-- S17 일본 -->
+<div class="slide bg-a" id="s17">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--a-lt)">🗾</div>
+      <div>
+        <div class="ph-label" style="color:var(--a)">PART 05 · 일본의 심리치료</div>
+        <div class="ph-title">모리타치료 · 나이칸치료 — 불교 수행법 기반의 일본 고유 치료</div>
+        <div class="ph-sub">증상을 없애는 것이 아니라 수용하고 현실에 적응하는 것 — 일본 심리치료의 핵심 철학</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="g2" style="flex:1">
+      <!-- 모리타 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--a-lt)">🌿</div><div class="sec-title" style="color:var(--a)">모리타치료 (Morita Therapy) — 모리타 쇼마</div></div>
+        <div class="wcard">
+          <div style="background:var(--a-lt);border-radius:6px;padding:.65% .95%;margin-bottom:.4%">
+            <div style="font-size:.72vw;font-weight:700;color:var(--a)">핵심 철학</div>
+            <div style="font-size:.7vw;font-style:italic;color:var(--a)">"불안을 없애려 하기보다, 불안을 안고도 해야 할 일을 한다"</div>
+            <div class="cdesc" style="margin-top:.2%">증상을 지닌 채 현실에 적응하며 살아가도록 돕는 것</div>
+          </div>
+          <div style="font-size:.67vw;font-weight:700;color:var(--st);margin-bottom:.25%">치료 4단계</div>
+          <div style="display:flex;flex-direction:column;gap:.38%">
+            <div class="srow"><div class="nbadge" style="background:#f0a850">1</div><div class="cdesc"><strong>휴식</strong> — 고립된 상태에서 자기 성찰</div></div>
+            <div class="srow"><div class="nbadge" style="background:#d89030">2</div><div class="cdesc"><strong>단순노동</strong> — 단순 작업을 통해 생산적 활동의 가치 체험</div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--a)">3</div><div class="cdesc"><strong>육체노동·일기</strong> — 자기관찰과 현실적 사고 훈련</div></div>
+            <div class="srow" style="background:#8a4e00;border-color:#8a4e00"><div class="nbadge" style="background:rgba(255,255,255,.2)">4</div><div class="cdesc" style="color:#fff"><strong>외출</strong> — 배운 내용을 일상생활에 적용</div></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7%">
+          <div style="background:var(--r-lt);border:1px solid var(--r-md);border-radius:7px;padding:.55% .85%"><div style="font-size:.65vw;font-weight:700;color:var(--r)">일반 접근</div><div class="cdesc">불안→제거 / 증상→통제</div></div>
+          <div style="background:var(--a-lt);border:1px solid var(--a-md);border-radius:7px;padding:.55% .85%"><div style="font-size:.65vw;font-weight:700;color:var(--a)">모리타 접근</div><div class="cdesc">불안→수용 / 행동→지속</div></div>
+        </div>
+      </div>
+      <!-- 나이칸 -->
+      <div style="display:flex;flex-direction:column;gap:.7%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--g-lt)">🔍</div><div class="sec-title" style="color:var(--g)">나이칸치료 (Naikan Therapy) — 요시모토 이신</div></div>
+        <div class="wcard" style="flex:1">
+          <div style="background:var(--g-lt);border-radius:6px;padding:.65% .95%;margin-bottom:.4%">
+            <div style="font-size:.72vw;font-weight:700;color:var(--g)">핵심 목적</div>
+            <div class="cdesc" style="color:#0a3d20">대인관계 갈등은 주고받음의 불균형에 대한 불만·분노에 기인한다. <span class="hl-g">자기성찰로 감사와 책임감을 회복</span>시킨다.</div>
+          </div>
+          <div style="font-size:.67vw;font-weight:700;color:var(--st);margin-bottom:.25%">3가지 핵심 성찰 질문</div>
+          <div style="display:flex;flex-direction:column;gap:.38%">
+            <div class="srow"><div class="nbadge" style="background:var(--g)">①</div><div class="cdesc">다른 사람에게서 <span class="hl-g">무엇을 받았는가?</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--g)">②</div><div class="cdesc">나는 무엇을 <span class="hl-g">돌려주었는가?</span></div></div>
+            <div class="srow"><div class="nbadge" style="background:var(--g)">③</div><div class="cdesc">나는 어떤 <span class="hl-g">걱정이나 피해를 주었는가?</span></div></div>
+          </div>
+          <div style="font-size:.67vw;font-weight:700;color:var(--st);margin:.4% 0 .25%">성찰 순서</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.4%">
+            <div style="background:var(--g-lt);border-radius:5px;padding:.45%;text-align:center"><div style="font-size:.62vw;font-weight:700;color:var(--g)">어머니</div></div>
+            <div style="background:var(--g-lt);border-radius:5px;padding:.45%;text-align:center"><div style="font-size:.62vw;font-weight:700;color:var(--g)">아버지</div></div>
+            <div style="background:var(--g-lt);border-radius:5px;padding:.45%;text-align:center"><div style="font-size:.62vw;font-weight:700;color:var(--g)">친척</div></div>
+            <div style="background:var(--g);border-radius:5px;padding:.45%;text-align:center"><div style="font-size:.62vw;font-weight:700;color:#fff">친구·동료</div></div>
+          </div>
+          <div class="cdesc" style="margin-top:.3%">약 1주일 · 하루 15시간 집중 성찰 · 지도자와 정기 면담</div>
+        </div>
+        <div class="summary sum-g">
+          <div class="summary-icon">✅</div>
+          <div><div class="summary-title">치료 효과</div><div class="summary-body">자기중심적 사고 감소 · 감사의 마음 증진 · 책임감 있는 태도 형성</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">17</div>
+</div>
+
+<!-- S18 한국 -->
+<div class="slide bg-r" id="s18">
+  <div class="inn">
+    <div class="ph">
+      <div class="ph-icon" style="background:var(--r-lt)">🌸</div>
+      <div>
+        <div class="ph-label" style="color:var(--r)">PART 06 · 한국의 심리치료</div>
+        <div class="ph-title">도 정신치료 · 온마음 · 본성실현상담 · 현실역동상담 · 동사섭</div>
+        <div class="ph-sub">한국 문화·정서를 반영하고 동양 사상을 기반으로 한 독자적인 한국형 심리치료 체계</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:.8%;flex:1">
+      <!-- 도 정신치료 -->
+      <div style="display:flex;flex-direction:column;gap:.5%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--r-lt);font-size:.65vw">道</div><div class="sec-title" style="color:var(--r);font-size:.72vw">도 정신치료</div></div>
+        <div style="font-size:.58vw;color:var(--st)">이동식 · 도(道)+정신분석</div>
+        <div class="wcard" style="flex:1">
+          <div class="cdesc" style="color:var(--r);font-weight:700;margin-bottom:.3%">핵심감정 형성</div>
+          <div style="display:flex;flex-direction:column;gap:.28%;margin-bottom:.4%">
+            <div style="background:var(--r-lt);border-radius:4px;padding:.4% .7%;font-size:.62vw;text-align:center;color:var(--r)">어린 시절 상처</div>
+            <div style="text-align:center;font-size:.7vw;color:var(--r)">↓</div>
+            <div style="background:#ffc8c8;border-radius:4px;padding:.4% .7%;font-size:.62vw;text-align:center;color:var(--r)">사랑 욕구 좌절</div>
+            <div style="text-align:center;font-size:.7vw;color:var(--r)">↓</div>
+            <div style="background:var(--r);border-radius:4px;padding:.4% .7%;font-size:.62vw;text-align:center;color:#fff;font-weight:700">핵심감정 형성</div>
+          </div>
+          <div class="cdesc"><span class="hl-r">공감(共感)</span>을 통한 치유. 정심(正心): 편견·투사 없는 마음.</div>
+        </div>
+        <div style="background:var(--r-lt);border:1px solid var(--r-md);border-radius:6px;padding:.45% .75%;font-size:.63vw;color:var(--r);font-weight:700">목표: 주체성 회복</div>
+      </div>
+      <!-- 온마음 -->
+      <div style="display:flex;flex-direction:column;gap:.5%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--p-lt);font-size:.65vw">心</div><div class="sec-title" style="color:var(--p);font-size:.72vw">온마음 상담</div></div>
+        <div style="font-size:.58vw;color:var(--st)">불교 아공(我空) 사상</div>
+        <div class="wcard" style="flex:1">
+          <div style="display:flex;gap:.35%;margin-bottom:.4%;align-items:center">
+            <div style="background:var(--p-lt);border-radius:4px;padding:.35% .55%;font-size:.6vw;color:var(--p);font-weight:700">사실</div>
+            <span style="font-size:.7vw;color:var(--st)">→</span>
+            <div style="background:#e8d0f8;border-radius:4px;padding:.35% .55%;font-size:.6vw;color:var(--p);font-weight:700">공상</div>
+            <span style="font-size:.7vw;color:var(--st)">→</span>
+            <div style="background:var(--p);border-radius:4px;padding:.35% .55%;font-size:.6vw;color:#fff;font-weight:700">괴로움</div>
+          </div>
+          <div class="cdesc" style="margin-bottom:.35%"><span class="hl-p">공상(空想)</span>: 현실을 왜곡해서 해석한 것. 집착: 공상을 사실로 믿고 매달리는 것.</div>
+          <div style="font-size:.62vw;font-weight:700;color:var(--st);margin-bottom:.2%">4단계 상담</div>
+          <div style="display:flex;flex-direction:column;gap:.25%">
+            <div class="srow" style="padding:.3% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">①</div><div style="font-size:.62vw;color:var(--tx)">이해·공감</div></div>
+            <div class="srow" style="padding:.3% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">②</div><div style="font-size:.62vw;color:var(--tx)">공상의 자각</div></div>
+            <div class="srow" style="padding:.3% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">③</div><div style="font-size:.62vw;color:var(--tx)">집착 벗어나기</div></div>
+            <div class="srow" style="padding:.3% .6%;background:#2e0870;border-color:#2e0870"><div class="nbadge" style="background:rgba(255,255,255,.15);width:.9vw;height:.9vw;font-size:.5vw">④</div><div style="font-size:.62vw;color:#fff">새 관점 탐색</div></div>
+          </div>
+        </div>
+        <div style="background:var(--p-lt);border:1px solid var(--p-md);border-radius:6px;padding:.45% .75%;font-size:.63vw;color:var(--p);font-weight:700">목표: 본래의 마음 회복</div>
+      </div>
+      <!-- 본성실현 -->
+      <div style="display:flex;flex-direction:column;gap:.5%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--r-lt);font-size:.65vw">本</div><div class="sec-title" style="color:var(--r);font-size:.72vw">본성실현상담</div></div>
+        <div style="font-size:.58vw;color:var(--st)">이형득 · 동서양 종교 통합</div>
+        <div class="wcard" style="flex:1">
+          <div class="cdesc" style="color:var(--r);font-weight:700;margin-bottom:.3%">5가지 장애</div>
+          <div style="display:flex;flex-direction:column;gap:.28%">
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--r);width:.9vw;height:.9vw;font-size:.5vw">①</div><div style="font-size:.62vw;color:var(--tx)">이분법적 사고</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--r);width:.9vw;height:.9vw;font-size:.5vw">②</div><div style="font-size:.62vw;color:var(--tx)">부정적 자기개념</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--r);width:.9vw;height:.9vw;font-size:.5vw">③</div><div style="font-size:.62vw;color:var(--tx)">소외감</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--r);width:.9vw;height:.9vw;font-size:.5vw">④</div><div style="font-size:.62vw;color:var(--tx)">욕심과 집착</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--r);width:.9vw;height:.9vw;font-size:.5vw">⑤</div><div style="font-size:.62vw;color:var(--tx)">예상불안·조급함</div></div>
+          </div>
+          <div class="cdesc" style="margin-top:.35%;font-size:.6vw">이해→허용적 태도→직관적 반응→조화로운 삶</div>
+        </div>
+        <div style="background:var(--r-lt);border:1px solid var(--r-md);border-radius:6px;padding:.45% .75%;font-size:.63vw;color:var(--r);font-weight:700">목표: 본성 실현</div>
+      </div>
+      <!-- 현실역동 -->
+      <div style="display:flex;flex-direction:column;gap:.5%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--g-lt);font-size:.65vw">現</div><div class="sec-title" style="color:var(--g);font-size:.72vw">현실역동상담</div></div>
+        <div style="font-size:.58vw;color:var(--st)">장성숙 · 한국 집단주의</div>
+        <div class="wcard" style="flex:1">
+          <div class="cdesc" style="color:var(--g);font-weight:700;margin-bottom:.3%">9가지 특징</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.28%">
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">①</div><div style="font-size:.6vw;color:var(--tx)">문제 진상 파악</div></div>
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">②</div><div style="font-size:.6vw;color:var(--tx)">방향 적극 설정</div></div>
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">③</div><div style="font-size:.6vw;color:var(--tx)">심정 헤아리기</div></div>
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">④</div><div style="font-size:.6vw;color:var(--tx)">외적 현실 중시</div></div>
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">⑤</div><div style="font-size:.6vw;color:var(--tx)">역할 강조</div></div>
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">⑥</div><div style="font-size:.6vw;color:var(--tx)">어른 역할</div></div>
+            <div class="srow" style="padding:.3% .5%"><div class="nbadge" style="background:var(--g);width:.85vw;height:.85vw;font-size:.48vw">⑦</div><div style="font-size:.6vw;color:var(--tx)">직면 활용</div></div>
+            <div class="srow" style="padding:.3% .5%;background:#064e35;border-color:#064e35"><div class="nbadge" style="background:rgba(255,255,255,.15);width:.85vw;height:.85vw;font-size:.48vw">⑨</div><div style="font-size:.6vw;color:#fff">사회성 촉진</div></div>
+          </div>
+        </div>
+        <div style="background:var(--g-lt);border:1px solid var(--g-md);border-radius:6px;padding:.45% .75%;font-size:.63vw;color:var(--g);font-weight:700">목표: 관계 조화</div>
+      </div>
+      <!-- 동사섭 -->
+      <div style="display:flex;flex-direction:column;gap:.5%">
+        <div class="sec-hd"><div class="sec-icon" style="background:var(--p-lt);font-size:.65vw">同</div><div class="sec-title" style="color:var(--p);font-size:.72vw">동사섭</div></div>
+        <div style="font-size:.58vw;color:var(--st)">용타스님 · 불교 사섭법</div>
+        <div class="wcard" style="flex:1">
+          <div class="cdesc" style="color:var(--p);font-weight:700;margin-bottom:.3%">행복의 5대 원리</div>
+          <div style="display:flex;flex-direction:column;gap:.28%">
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">①</div><div style="font-size:.62vw;color:var(--tx)"><strong>정체성</strong> — 소중한 존재임을 깨달음</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">②</div><div style="font-size:.62vw;color:var(--tx)"><strong>대원(大願)</strong> — 큰 뜻을 세움</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">③</div><div style="font-size:.62vw;color:var(--tx)"><strong>수심(修心)</strong> — 마음을 다스림</div></div>
+            <div class="srow" style="padding:.32% .6%"><div class="nbadge" style="background:var(--p);width:.9vw;height:.9vw;font-size:.5vw">④</div><div style="font-size:.62vw;color:var(--tx)"><strong>화합(和合)</strong> — 조화로운 관계</div></div>
+            <div class="srow" style="padding:.32% .6%;background:#2e0870;border-color:#2e0870"><div class="nbadge" style="background:rgba(255,255,255,.15);width:.9vw;height:.9vw;font-size:.5vw">⑤</div><div style="font-size:.62vw;color:#fff"><strong>작선(作善)</strong> — 선한 행동</div></div>
+          </div>
+          <div class="cdesc" style="margin-top:.35%;font-size:.6vw">5박6일 합숙 · 소그룹 · 명상</div>
+        </div>
+        <div style="background:var(--p-lt);border:1px solid var(--p-md);border-radius:6px;padding:.45% .75%;font-size:.63vw;color:var(--p);font-weight:700">목표: 공동체적 행복</div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">18</div>
+</div>
+
+
+</div><!-- /wrap -->
+</body>
+</html>
